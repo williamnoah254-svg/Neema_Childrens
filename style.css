@@ -3703,9 +3703,9 @@ body.gallery-lightbox-open {
   }
 
   .gallery-lightbox-image {
-    max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 144px);
-    max-height: calc(100dvh - 144px);
+    max-width: 82vw;
+    max-height: 68vh;
+    max-height: 68dvh;
     border-radius: 6px;
   }
 
