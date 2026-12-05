@@ -104,6 +104,18 @@
     lightbox.querySelector('.gallery-lightbox-prev').addEventListener('click', () => showPhoto(currentIndex - 1));
     lightbox.querySelector('.gallery-lightbox-next').addEventListener('click', () => showPhoto(currentIndex + 1));
     closeButton.addEventListener('click', closeLightbox);
+    let touchStartX = null;
+    lightboxImage.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') touchStartX = event.clientX;
+    });
+    lightboxImage.addEventListener('pointerup', (event) => {
+      if (touchStartX === null) return;
+      const swipeDistance = event.clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(swipeDistance) < 48) return;
+      showPhoto(currentIndex + (swipeDistance < 0 ? 1 : -1));
+    });
+    lightboxImage.addEventListener('pointercancel', () => { touchStartX = null; });
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox) closeLightbox();
     });
